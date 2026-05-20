@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIRLINE - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(0, 255, 102, 0.2); border-color: rgba(0, 255, 102, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(0, 255, 102, 0.6); border-color: #00ff66; }
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(4, 4, 6, 0.75), rgba(4, 4, 6, 0.92)), 
+                        url('http://googleusercontent.com/image_collection/image_retrieval/664209830315650188_0') no-repeat center center/cover;
+            background-attachment: fixed;
+            color: #ffffff;
+            padding: 20px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 390px;
+            background: rgba(18, 18, 24, 0.65);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 28px;
+            padding: 50px 24px 45px 24px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .brand-name {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 9px;
+            text-transform: uppercase;
+            color: #ffffff;
+            line-height: 1;
+            margin-bottom: 8px;
+            text-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .brand-sub {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin-bottom: 45px;
+        }
+
+        .links-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .btn-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.04);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 22px 15px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.25s ease;
+        }
+
+        .btn-link:hover, .btn-link:active {
+            background: #ffffff;
+            color: #000000;
+            transform: scale(1.015);
+        }
+
+        .btn-link span {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #00ff66;
+            margin-top: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-link:hover span, .btn-link:active span {
+            color: #000000;
+        }
+
+        .btn-link.afiliados {
+            background: rgba(0, 255, 102, 0.04);
+            border: 1.5px solid rgba(0, 255, 102, 0.5);
+            animation: pulseGlow 3s infinite;
+        }
+
+        .btn-link.afiliados:hover, .btn-link.afiliados:active {
+            background: #00ff66;
+            color: #000000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="brand-name">Airline</h1>
+        <div class="brand-sub">Premium Tech</div>
+
+        <div class="links-menu">
+            <!-- Enlaces apuntando a los archivos externos correspondientes -->
+            <a href="catalogo.html" class="btn-link">
+                Inicio y Catálogo
+                <span>AirPods & Cargadores al mejor precio</span>
+            </a>
+
+            <a href="mayoristas.html" class="btn-link">
+                Pedidos por Mayor
+                <span>Precios de importación desde 3 unidades</span>
+            </a>
+
+            <a href="afiliados.html" class="btn-link afiliados">
+                Sistema de Afiliados
+                <span>Gana 20 Bs por venta desde el primer día</span>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

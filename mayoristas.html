@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIRLINE - Pedidos por Mayor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #040406;
+            color: #ffffff;
+            padding: 20px 15px 40px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .wholesale-container {
+            width: 100%;
+            max-width: 390px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Botón Volver al Menú Principal */
+        .btn-back {
+            align-self: flex-start;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 5px;
+            transition: color 0.2s;
+        }
+        .btn-back:hover, .btn-back:active { color: #00ff66; }
+
+        .title-section {
+            text-align: center;
+            border-bottom: 2px solid #00ff66;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+
+        .title-section h2 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        /* CARD DE REFLEXIÓN / HISTORIA */
+        .story-card {
+            background: rgba(18, 18, 24, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 4px solid #00ff66;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .story-card h3 {
+            font-size: 1.15rem;
+            color: #00ff66;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .story-card p {
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 12px;
+        }
+
+        .story-card p strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* SECCIÓN DE PRECIOS */
+        .price-table-card {
+            background: rgba(18, 18, 24, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 22px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .table-header {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-divider {
+            color: #00d2ff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin: 20px 0 10px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+            text-transform: uppercase;
+        }
+
+        .product-divider:first-of-type {
+            margin-top: 0;
+        }
+
+        .wholesale-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .wholesale-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .row-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .row-quantity {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .row-subtext {
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 2px;
+        }
+
+        .row-price {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #00ff66;
+            text-shadow: 0 0 8px rgba(0, 255, 102, 0.15);
+            margin-right: 10px;
+            white-space: nowrap;
+        }
+
+        .row-price span {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* BOTÓN DE PEDIDO */
+        .btn-order {
+            background: #25d366;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .btn-order:hover, .btn-order:active {
+            transform: scale(1.03);
+            filter: brightness(1.1);
+        }
+
+        /* BANNER FINAL */
+        .info-footer-banner {
+            width: 100%;
+            background: linear-gradient(90deg, rgba(18, 18, 24, 0.9), rgba(0, 255, 102, 0.12));
+            border: 1px solid rgba(0, 255, 102, 0.25);
+            padding: 15px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .info-footer-banner p {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .info-footer-banner span {
+            color: #00ff66;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wholesale-container">
+        <a href="index.html" class="btn-back">← Volver al menú</a>
+        
+        <div class="title-section">
+            <h2>Por Mayor</h2>
+        </div>
+
+        <!-- SECCIÓN DE REFLEXIÓN -->
+        <div class="story-card">
+            <h3>¿Consumidor o Dueño de Negocio?</h3>
+            <p>La mayoría de las personas entran a las redes solo a gastar su dinero en cosas que pierden valor al día siguiente. Pagan el precio completo y ahí termina su historia.</p>
+            <p>Pero los que tienen mentalidad de crecimiento ven una oportunidad. Saben que la tecnología premium es lo más viral en Bolivia. <strong>¿Por qué comprar solo uno para ti cuando puedes llevar tres, vender dos entre tus conocidos y hacer que tu inversión retorne multiplicada?</strong></p>
+            <p>A partir de 3 unidades dejas de ser un comprador común y te conviertes en un importador local. Tú decides si te quedas mirando cómo otros generan ingresos, o empiezas a construir tu propio margen hoy mismo.</p>
+        </div>
+
+        <!-- ESCALA DE PRECIOS COMPLETA -->
+        <div class="price-table-card">
+            <div class="table-header">Lista de Precios Mayorista</div>
+
+            <!-- TABLA 1: AIRPODS PRO 2 -->
+            <div class="product-divider">AirPods Pro 2ª Gen</div>
+            <div class="wholesale-row">
+                <span class="row-quantity">Lote de 3</span>
+                <div class="row-price">149 Bs <span>c/u</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20información%20de%203%20unidades%20de%20AirPods%20Pro%202" target="_blank" class="btn-order">Pedir</a>
+            </div>
+            <div class="wholesale-row">
+                <span class="row-quantity">Lote de 6</span>
+                <div class="row-price">135 Bs <span>c/u</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20información%20de%206%20unidades%20de%20AirPods%20Pro%202" target="_blank" class="btn-order">Pedir</a>
+            </div>
+            <div class="wholesale-row">
+                <span class="row-quantity">Lote de 12</span>
+                <div class="row-price">120 Bs <span>c/u</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20información%20de%2012%20unidades%20de%20AirPods%20Pro%202" target="_blank" class="btn-order">Pedir</a>
+            </div>
+            <div class="wholesale-row">
+                <span class="row-quantity">15 a más</span>
+                <div class="row-price">105 Bs <span>c/u</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20precio%20de%20importación%20de%20AirPods%20Pro%202" target="_blank" class="btn-order">Pedir</a>
+            </div>
+
+            <!-- TABLA 2: AIRPODS 3 PRO -->
+            <div class="product-divider">AirPods 3 Pro Max</div>
+            <div class="wholesale-row">
+                <span class="row-quantity">Lote de 3</span>
+                <div class="row-price">185 Bs <span>c/u</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20información%20de%203%20unidades%20de%20AirPods%203%20Pro" target="_blank" class="btn-order">Pedir</a>
+            </div>
+            <div class="wholesale-row">
+                <span class="row-quantity">Lote de 6</span>
+                <div class="row-price">170 Bs <span>c/u</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20información%20de%206%20unidades%20de%20AirPods%203%20Pro" target="_blank" class="btn-order">Pedir</a>
+            </div>
+            <div class="wholesale-row">
+                <span class="row-quantity">Lote de 12</span>
+                <div class="row-price">155 Bs <span>c/u</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20información%20de%2012%20unidades%20de%20AirPods%203%20Pro" target="_blank" class="btn-order">Pedir</a>
+            </div>
+            <div class="wholesale-row">
+                <span class="row-quantity">15 a más</span>
+                <div class="row-price">145 Bs <span>c/u</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20precio%20de%20importación%20de%20AirPods%203%20Pro" target="_blank" class="btn-order">Pedir</a>
+            </div>
+
+            <!-- TABLA 3: AIRPODS 4 GEN -->
+            <div class="product-divider">AirPods 4ª Gen</div>
+            <div class="wholesale-row">
+                <span class="row-quantity">Lote de 3</span>
+                <div class="row-price">155 Bs <span>c/u</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20información%20de%203%20unidades%20de%20AirPods%204" target="_blank" class="btn-order">Pedir</a>
+            </div>
+            <div class="wholesale-row">
+                <span class="row-quantity">Lote de 6</span>
+                <div class="row-price">140 Bs <span>c/u</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20información%20de%206%20unidades%20de%20AirPods%204" target="_blank" class="btn-order">Pedir</a>
+            </div>
+            <div class="wholesale-row">
+                <span class="row-quantity">Lote de 12</span>
+                <div class="row-price">125 Bs <span>c/u</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20información%20de%2012%20unidades%20de%20AirPods%204" target="_blank" class="btn-order">Pedir</a>
+            </div>
+            <div class="wholesale-row">
+                <span class="row-quantity">15 a más</span>
+                <div class="row-price">115 Bs <span>c/u</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20precio%20de%20importación%20de%20AirPods%204" target="_blank" class="btn-order">Pedir</a>
+            </div>
+
+            <!-- TABLA 4: CARGADORES IPHONE -->
+            <div class="product-divider">Cargador Rápido 25W</div>
+            <div class="wholesale-row">
+                <span class="row-quantity">Lote de 3</span>
+                <div class="row-price">65 Bs <span>c/u</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20información%20de%203%20cargadores%20de%2025W" target="_blank" class="btn-order">Pedir</a>
+            </div>
+            <div class="wholesale-row">
+                <span class="row-quantity">Lote de 6</span>
+                <div class="row-price">58 Bs <span>c/u</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20información%20de%206%20cargadores%20de%2025W" target="_blank" class="btn-order">Pedir</a>
+            </div>
+            <div class="wholesale-row">
+                <span class="row-quantity">Lote de 12</span>
+                <div class="row-price">52 Bs <span>c/u</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20información%20de%2012%20cargadores%20de%2025W" target="_blank" class="btn-order">Pedir</a>
+            </div>
+            <div class="wholesale-row">
+                <span class="row-quantity">15 a más</span>
+                <div class="row-price">48 Bs <span>c/u</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20precio%20de%20importación%20de%20cargadores%20de%2025W" target="_blank" class="btn-order">Pedir</a>
+            </div>
+        </div>
+
+        <!-- SECCIÓN MYSTERY BOXES PREMIUM BLINDADAS -->
+        <div class="price-table-card" style="border: 1px solid rgba(0, 210, 255, 0.3); background: linear-gradient(180deg, rgba(18, 18, 24, 0.75) 0%, rgba(0, 210, 255, 0.05) 100%);">
+            <div class="table-header" style="color: #00d2ff; text-shadow: 0 0 10px rgba(0, 210, 255, 0.2);">🔥 Lotes Mystery Box AIRLINE</div>
+            
+            <p style="font-size: 0.85rem; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 20px; line-height: 1.4;">
+                Cajas selladas al azar con stock seleccionado de AirPods y Cargadores de 25W. ¡Margen de ganancia brutal garantizado para reventa!
+            </p>
+
+            <!-- CAJA 10 PRODUCTOS -->
+            <div class="wholesale-row">
+                <div class="row-info">
+                    <span class="row-quantity" style="color: #cd7f32;">Box Bronze (10 u.)</span>
+                    <span class="row-subtext">Para arrancar tu negocio</span>
+                </div>
+                <div class="row-price" style="color: #00d2ff; text-shadow: 0 0 8px rgba(0, 210, 255, 0.15);">650 Bs <span>lote</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20adquirir%20la%20Mystery%20Box%20Bronze%20de%2010%20productos%20al%20azar" target="_blank" class="btn-order" style="background: #25d366;">
+                    Pedir Box
+                </a>
+            </div>
+
+            <!-- CAJA 15 PRODUCTOS -->
+            <div class="wholesale-row">
+                <div class="row-info">
+                    <span class="row-quantity" style="color: #e5e4e2;">Box Silver (15 u.)</span>
+                    <span class="row-subtext">El combo más vendido</span>
+                </div>
+                <div class="row-price" style="color: #00d2ff; text-shadow: 0 0 8px rgba(0, 210, 255, 0.15);">980 Bs <span>lote</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20adquirir%20la%20Mystery%20Box%20Silver%20de%2015%20productos%20al%20azar" target="_blank" class="btn-order" style="background: #25d366;">
+                    Pedir Box
+                </a>
+            </div>
+
+            <!-- CAJA 20 PRODUCTOS -->
+            <div class="wholesale-row">
+                <div class="row-info">
+                    <span class="row-quantity" style="color: #ffd700;">Box Gold Premium (20 u.)</span>
+                    <span class="row-subtext">Máximo margen de ganancia</span>
+                </div>
+                <div class="row-price" style="color: #00d2ff; text-shadow: 0 0 8px rgba(0, 210, 255, 0.15);">1,290 Bs <span>lote</span></div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20adquirir%20la%20Mystery%20Box%20Gold%20Premium%20de%2020%20productos%20al%20azar" target="_blank" class="btn-order" style="background: #25d366;">
+                    Pedir Box
+                </a>
+            </div>
+        </div>
+
+        <!-- BANNER DE SOPORTE -->
+        <div class="info-footer-banner">
+            <p>📦 Envíos rápidos combinados a todo el país. <span>Airline Bolivia</span></p>
+        </div>
+    </div>
+
+</body>
+</html>

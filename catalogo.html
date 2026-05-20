@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIRLINE - Catálogo Oficial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #040406;
+            color: #ffffff;
+            padding: 20px 15px 40px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .catalog-container {
+            width: 100%;
+            max-width: 390px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Botón Volver al Menú Principal */
+        .btn-back {
+            align-self: flex-start;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 5px;
+            transition: color 0.2s;
+        }
+        .btn-back:hover, .btn-back:active { color: #00ff66; }
+
+        .catalog-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+            color: #ffffff;
+            border-bottom: 2px solid #00ff66; /* Línea Verde Kriptonita */
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+
+        /* TARJETA DE PRODUCTO PREMIUM */
+        .product-card {
+            background: rgba(18, 18, 24, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            transition: border-color 0.3s ease;
+        }
+        
+        .product-card:hover {
+            border-color: rgba(0, 255, 102, 0.3);
+        }
+
+        /* Contenedor de tus Imágenes Reales */
+        .product-image-container {
+            width: 100%;
+            height: 230px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        /* Etiquetas de Características */
+        .product-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .feat-badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            background: rgba(0, 210, 255, 0.08);
+            color: #00d2ff;
+            padding: 5px 12px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(0, 210, 255, 0.15);
+        }
+
+        /* Verde Kriptonita */
+        .feat-badge.kriptonita {
+            background: rgba(0, 255, 102, 0.08);
+            color: #00ff66;
+            border: 1px solid rgba(0, 255, 102, 0.2);
+        }
+
+        /* Caja del Precio */
+        .product-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .price-label {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .price-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #00ff66;
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.2);
+        }
+
+        /* BOTÓN DE WHATSAPP */
+        .btn-buy {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #25d366;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            gap: 8px;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-buy:hover, .btn-buy:active {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* BANNER PREMIUM ENVIOS */
+        .shipping-banner {
+            width: 100%;
+            max-width: 390px;
+            background: linear-gradient(90deg, rgba(18, 18, 24, 0.9), rgba(0, 255, 102, 0.12));
+            border: 1px solid rgba(0, 255, 102, 0.25);
+            padding: 16px;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .shipping-banner p {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #ffffff;
+        }
+
+        .shipping-banner span {
+            color: #00ff66;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="catalog-container">
+        <a href="index.html" class="btn-back">← Volver al menú</a>
+        
+        <h2 class="catalog-title">Catálogo Airline</h2>
+
+        <!-- PRODUCTO 1: AIRPODS PRO 2 -->
+        <div class="product-card">
+            <div class="product-image-container">
+                <img src="pro2.jpg" alt="AirPods Pro 2">
+            </div>
+            <div class="product-info">
+                <h2>AirPods Pro 2ª Gen</h2>
+                <div class="product-features">
+                    <span class="feat-badge kriptonita">🚫 Cancelación Ruido</span>
+                    <span class="feat-badge">📍 Rastreo GPS</span>
+                    <span class="feat-badge kriptonita">🗣️ Traductor Voz</span>
+                    <span class="feat-badge">🔋 Carga Inalámbrica</span>
+                </div>
+                <div class="product-price-row">
+                    <span class="price-label">Precio Especial</span>
+                    <span class="price-value">180 Bs</span> 
+                </div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20comprar%20los%20AirPods%20Pro%202%20por%20180%20Bs" target="_blank" class="btn-buy">
+                    ⚡ Pedir por WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- PRODUCTO 2: AIRPODS 3 PRO -->
+        <div class="product-card">
+            <div class="product-image-container">
+                <img src="pro3.jpg" alt="AirPods 3 Pro">
+            </div>
+            <div class="product-info">
+                <h2>AirPods 3 Pro Max</h2>
+                <div class="product-features">
+                    <span class="feat-badge kriptonita">🔥 Sonido High-End</span>
+                    <span class="feat-badge">⚡ Sensor Inteligente</span>
+                    <span class="feat-badge kriptonita">🔋 Ultra Batería</span>
+                </div>
+                <div class="product-price-row">
+                    <span class="price-label">Precio Especial</span>
+                    <span class="price-value">220 Bs</span>
+                </div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20comprar%20los%20AirPods%203%20Pro%20por%20220%20Bs" target="_blank" class="btn-buy">
+                    ⚡ Pedir por WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- PRODUCTO 3: AIRPODS 4 GEN -->
+        <div class="product-card">
+            <div class="product-image-container">
+                <img src="gen4.jpg" alt="AirPods 4 Gen">
+            </div>
+            <div class="product-info">
+                <h2>AirPods 4ª Generación</h2>
+                <div class="product-features">
+                    <span class="feat-badge">🎵 Audio Espacial</span>
+                    <span class="feat-badge kriptonita">👆 Control Táctil</span>
+                    <span class="feat-badge">⚡ Ajuste Ergonómico</span>
+                </div>
+                <div class="product-price-row">
+                    <span class="price-label">Precio Especial</span>
+                    <span class="price-value">180 Bs</span>
+                </div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20comprar%20los%20AirPods%204%20Gen%20por%20180%20Bs" target="_blank" class="btn-buy">
+                    ⚡ Pedir por WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- PRODUCTO 4: CARGADOR IPHONE 25W -->
+        <div class="product-card">
+            <div class="product-image-container">
+                <img src="cargador.jpg" alt="Cargador iPhone 25W">
+            </div>
+            <div class="product-info">
+                <h2>Cargador Carga Rápida 25W</h2>
+                <div class="product-features">
+                    <span class="feat-badge kriptonita">🧵 Cable Trenzado</span>
+                    <span class="feat-badge">⚡ Super Carga 25W</span>
+                    <span class="feat-badge kriptonita">🛡️ Chip Inteligente</span>
+                </div>
+                <div class="product-price-row">
+                    <span class="price-label">Precio Especial</span>
+                    <span class="price-value">75 Bs</span>
+                </div>
+                <a href="https://wa.me/59169414298?text=Hola%20AIRLINE,%20quiero%20comprar%20el%20Cargador%20iPhone%2025W%20por%2075%20Bs" target="_blank" class="btn-buy">
+                    ⚡ Pedir por WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- BANNER DE ENVÍOS -->
+        <div class="shipping-banner">
+            <p>📦 Envíos garantizados a toda <span>Bolivia</span></p>
+        </div>
+    </div>
+
+</body>
+</html>

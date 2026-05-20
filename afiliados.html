@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIRLINE - Sistema de Promotores</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #040406;
+            color: #ffffff;
+            padding: 20px 15px 40px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .affiliate-container {
+            width: 100%;
+            max-width: 390px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Botón Volver al Menú Principal */
+        .btn-back {
+            align-self: flex-start;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 5px;
+            transition: color 0.2s;
+        }
+        .btn-back:hover, .btn-back:active { color: #00ff66; }
+
+        .title-section {
+            text-align: center;
+            border-bottom: 2px solid #00ff66;
+            padding-bottom: 8px;
+            margin-bottom: 5px;
+        }
+
+        .title-section h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        /* CARD DE PRESENTACIÓN */
+        .hero-card {
+            background: rgba(18, 18, 24, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-card h3 {
+            font-size: 1.3rem;
+            color: #00ff66;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .hero-card p {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.4;
+        }
+
+        .hero-card .commission-badge {
+            display: inline-block;
+            background: rgba(0, 255, 102, 0.1);
+            border: 1px solid #00ff66;
+            color: #00ff66;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-top: 12px;
+        }
+
+        /* SECCIÓN DE PASOS / REGLAS */
+        .rules-card {
+            background: rgba(18, 18, 24, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .rules-card h4 {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 5px;
+        }
+
+        .step {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .step:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .step-number {
+            background: #00ff66;
+            color: #040406;
+            font-weight: 800;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.85rem;
+        }
+
+        .step-text h5 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 3px;
+        }
+
+        .step-text p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.65);
+            line-height: 1.4;
+        }
+
+        /* CARD DE BONOS ADICIONALES */
+        .bonus-card {
+            background: rgba(0, 210, 255, 0.05);
+            border: 1px solid rgba(0, 210, 255, 0.25);
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .bonus-card h4 {
+            color: #00d2ff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .bonus-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .bonus-card li {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.4;
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .bonus-card li::before {
+            content: "💎";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 0.85rem;
+        }
+
+        .bonus-card li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ALERTAS DE SEGURIDAD IMPORTANTES */
+        .warning-card {
+            background: rgba(255, 59, 48, 0.08);
+            border: 1px solid rgba(255, 59, 48, 0.3);
+            border-left: 4px solid #ff3b30;
+            border-radius: 14px;
+            padding: 15px;
+        }
+
+        .warning-card h4 {
+            color: #ff3b30;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .warning-card p {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.4;
+        }
+
+        /* SECCIÓN CÓDIGO GENERADO */
+        .code-box {
+            background: #121218;
+            border: 2px dashed rgba(0, 255, 102, 0.3);
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .code-box span {
+            display: block;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .code-box .generated-code {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #00ff66;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        /* BOTÓN DE ACCIÓN FINAL */
+        .btn-submit-affiliate {
+            display: block;
+            width: 100%;
+            background: #25d366;
+            color: #ffffff;
+            text-decoration: none;
+            text-align: center;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .btn-submit-affiliate:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="affiliate-container">
+        <!-- Volver atrás -->
+        <a href="index.html" class="btn-back">← Volver al menú</a>
+        
+        <div class="title-section">
+            <h2>Gana con AIRLINE</h2>
+        </div>
+
+        <!-- HERO INFO -->
+        <div class="hero-card">
+            <h3>Trabaja desde tu Celular</h3>
+            <p>¿Tienes una cuenta de TikTok o contactos interesados en tecnología premium? Promociona nuestros productos y genera ingresos diarios sin invertir capital.</p>
+            <div class="commission-badge">Ganancia: 20 Bs por Venta</div>
+        </div>
+
+        <!-- REGLAS DE OPERACIÓN (LEER BIEN) -->
+        <div class="rules-card">
+            <h4>Indicaciones Obligatorias</h4>
+            
+            <!-- PASO 1 -->
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-text">
+                    <h5>Obtén tu Código y Actívate</h5>
+                    <p>Abajo tienes un código asignado al azar. Presiona el botón verde para hablar con la central y solicitar tu activación obligatoria.</p>
+                </div>
+            </div>
+
+            <!-- PASO 2 -->
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-text">
+                    <h5>Requisito de Identidad</h5>
+                    <p>Al contactarnos por WhatsApp, <strong>deberás enviarnos una foto clara de tu Carnet de Identidad (CI)</strong> para verificar tu perfil. No importa la edad que tengas, exigimos seriedad.</p>
+                </div>
+            </div>
+
+            <!-- PASO 3 -->
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-text">
+                    <h5>Promociona el Stock</h5>
+                    <p>Sube contenido a tus redes o comparte con tus conocidos. Indícales que usen tu código exclusivo para agendar sus pedidos en efectivo al recibir el producto.</p>
+                </div>
+            </div>
+
+            <!-- PASO 4 -->
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-text">
+                    <h5>Registro de Cliente y Pago</h5>
+                    <p>Nos pasas el número del cliente interesado y nosotros quedamos con él para coordinar la entrega. En cuanto el cliente reciba el producto de forma conforme, inmediatamente te abonaremos tus 20 Bs netos por la venta.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE BONOS POR RENDIMIENTO -->
+        <div class="bonus-card">
+            <h4>🎁 Bonos por Producción Semanal</h4>
+            <ul>
+                <li><strong>Meta Semanal:</strong> Si en una sola semana logras concretar 10 ventas o más, te otorgaremos un bono extra de <strong>100 Bs adicionales</strong> a tus comisiones acumuladas.</li>
+                <li><strong>Bono por Constancia:</strong> Si demuestras ser un promotor altamente confiable, constante y con un excelente volumen de ventas regular, recibirás bonificaciones especiales personalizadas.</li>
+            </ul>
+        </div>
+
+        <!-- CARD DE ADVERTENCIA PARA EVITAR MALENTENDIDOS -->
+        <div class="warning-card">
+            <h4>⚠️ Regla de Oro del Negocio</h4>
+            <p><strong>Está prohibido cobrar dinero adelantado a los clientes.</strong> Tú NO manejas transacciones ni cuentas bancarias ajenas. El cliente paga únicamente al recibir su pedido. Cualquier promotor que pida depósitos a su cuenta personal será dado de baja del sistema inmediatamente junto con su CI.</p>
+        </div>
+
+        <!-- CAJA DE CÓDIGO AUTOMÁTICO -->
+        <div class="code-box">
+            <span>Tu código asignado es:</span>
+            <div class="generated-code" id="codeDisplay">AIR-0000</div>
+            
+            <a href="#" id="whatsappLink" target="_blank" class="btn-submit-affiliate">
+                Enviar código y Foto de mi CI
+            </a>
+        </div>
+    </div>
+
+    <!-- SCRIPT INTERACTIVO PARA GENERAR CÓDIGO AL AZAR -->
+    <script>
+        function generateRandomCode() {
+            return Math.floor(1000 + Math.random() * 9000);
+        }
+
+        window.onload = function() {
+            var randomNumber = generateRandomCode();
+            var fullCode = "AIR-" + randomNumber;
+            
+            document.getElementById("codeDisplay").innerText = fullCode;
+            
+            var phoneNumber = "59169414298";
+            var message = "Hola AIRLINE! Quiero registrarme como promotor oficial. Mi código asignado al azar es: *" + fullCode + "*. Aquí te paso la foto de mi Carnet de Identidad para activar mi cuenta.";
+            
+            var encryptedMessage = encodeURIComponent(message);
+            document.getElementById("whatsappLink").href = "https://wa.me/" + phoneNumber + "?text=" + encryptedMessage;
+        };
+    </script>
+
+</body>
+</html>
